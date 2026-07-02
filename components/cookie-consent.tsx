@@ -33,7 +33,7 @@ export default function CookieConsent() {
 
   return (
     <div
-      role="dialog"
+      role="region"
       aria-live="polite"
       aria-label="Aviso de cookies"
       className="fixed bottom-4 left-4 right-4 z-[100] max-w-md rounded-2xl bg-gray-900 p-6 text-white shadow-2xl sm:right-auto"
