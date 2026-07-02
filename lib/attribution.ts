@@ -59,6 +59,7 @@ function readStored(): Stored | null {
     if (!raw) return null
     const parsed = JSON.parse(raw) as Stored
     if (!parsed || typeof parsed.ts !== "number") return null
+    if (!parsed.data || typeof parsed.data !== "object") return null
     if (Date.now() - parsed.ts > MAX_AGE_MS) return null
     return parsed
   } catch {
@@ -155,5 +156,8 @@ export function getTrafficType(): "paid" | "organic" {
 // Campos de atribuição prontos para mesclar no payload do webhook.
 // Todos default "" — nunca omitir campos (contrato do CRM).
 export function getAttributionPayload(): Attribution & { traffic_type: "paid" | "organic" } {
-  return { ...getAttribution(), traffic_type: getTrafficType() }
+  const a = getAttribution()
+  const traffic_type: "paid" | "organic" =
+    a.gclid || a.fbclid || PAID_MEDIUMS.has(a.utm_medium.toLowerCase()) ? "paid" : "organic"
+  return { ...a, traffic_type }
 }
