@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import { X, Send } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { getAttributionPayload } from "@/lib/attribution"
 
 interface Message {
   id: string
@@ -245,6 +246,7 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
           email: "",
           origem: origemFromPath(),
           timestamp: new Date().toISOString(),
+          ...getAttributionPayload(),
         }),
         keepalive: true,
       }).catch(() => {})
@@ -267,7 +269,8 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
         whatsapp: data.phone,
         email: data.email,
         origem: origem,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
+        ...getAttributionPayload(),
       }
 
       await fetch("https://crm.canastrainteligencia.com/webhook/landing-page", {

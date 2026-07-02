@@ -6,6 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { getAttributionPayload } from "@/lib/attribution"
 import {
   Coffee,
   Truck,
@@ -103,6 +104,7 @@ export default function GraoCafeteriaPage() {
       email: email,
       timestamp: new Date().toISOString(),
       origem: "graocafeteria",
+      ...getAttributionPayload(),
     }
 
     try {
