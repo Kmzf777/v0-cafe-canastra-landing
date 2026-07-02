@@ -22,7 +22,7 @@ export default function HelpPopup() {
   const isCafeAtacadoPage = route.includes("/cafeatacado")
   const variant: "private-label" | "atacado" | "default" = isPrivateLabel ? "private-label" : isAtacado ? "atacado" : "default"
   
-  const attendantName = isCafeAtacadoPage ? "Viviane" : "Valéria"
+  const attendantName = "Valéria"
 
   const gradientClass =
     variant === "private-label"

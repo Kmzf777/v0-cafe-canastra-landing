@@ -332,7 +332,7 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
           <div className="relative w-10 h-10 rounded-full overflow-hidden">
             <Image
               src="/valeria-foto.jpeg"
-              alt="Viviane"
+              alt="Valéria"
               fill
               className="object-cover"
             />
