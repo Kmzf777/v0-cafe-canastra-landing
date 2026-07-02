@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -528,6 +529,11 @@ export default function CafeCanastraLanding() {
           <div className="text-center mt-8 pt-6 border-t border-gray-800">
             <p className="text-gray-500 text-sm">
               <span suppressHydrationWarning>© {new Date().getFullYear()} Café Canastra. Todos os direitos reservados.</span>
+            </p>
+            <p className="mt-2 text-gray-500 text-sm">
+              <Link href="/politica-de-privacidade" className="hover:text-orange-400 underline underline-offset-2">
+                Política de Privacidade
+              </Link>
             </p>
           </div>
         </div>

@@ -478,6 +478,11 @@ export default function CafeAtacadoPage() {
             <p className="text-gray-500 text-sm">
               <span suppressHydrationWarning>© {new Date().getFullYear()} Café Canastra. Todos os direitos reservados.</span>
             </p>
+            <p className="mt-2 text-gray-500 text-sm">
+              <Link href="/politica-de-privacidade" className="hover:text-orange-400 underline underline-offset-2">
+                Política de Privacidade
+              </Link>
+            </p>
           </div>
         </div>
       </footer>
