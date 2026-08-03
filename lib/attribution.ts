@@ -1,16 +1,24 @@
 // lib/attribution.ts
-// Captura e persiste a origem da visita (click-ids pagos + UTMs) para o CRM
-// distinguir tráfego pago x orgânico e atribuir conversões no Google/Meta Ads.
+// Captura e persiste a origem da visita (click-ids pagos + UTMs completas) para o CRM
+// distinguir tráfego pago x orgânico e atribuir conversões no Google/Meta/TikTok/Bing Ads.
 // Client-side e DEFENSIVO: nunca quebra a página nem o submit dos formulários.
 
 export interface Attribution {
-  gclid: string
-  fbclid: string
+  // Click-ids de plataformas pagas (injetados automaticamente pelo anúncio).
+  gclid: string // Google Ads
+  fbclid: string // Meta / Facebook
+  ctwa_clid: string // Meta Click-to-WhatsApp
+  msclkid: string // Microsoft / Bing Ads
+  ttclid: string // TikTok Ads
+  // UTMs completas (marcação manual dos links orgânicos).
   utm_source: string
   utm_medium: string
   utm_campaign: string
   utm_content: string
   utm_term: string
+  // Contexto bruto da chegada (para auditoria/atribuição no CRM).
+  landing_url: string // URL completa da 1ª visita marcada, com toda a query string
+  referrer: string // document.referrer dessa visita
 }
 
 const STORAGE_KEY = "cc_attribution"
@@ -19,12 +27,40 @@ const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000 // 90 dias
 const EMPTY: Attribution = {
   gclid: "",
   fbclid: "",
+  ctwa_clid: "",
+  msclkid: "",
+  ttclid: "",
   utm_source: "",
   utm_medium: "",
   utm_campaign: "",
   utm_content: "",
   utm_term: "",
+  landing_url: "",
+  referrer: "",
 }
+
+// Parâmetros lidos da query string da URL (o resto do Attribution é contexto).
+const URL_KEYS: (keyof Attribution)[] = [
+  "gclid",
+  "fbclid",
+  "ctwa_clid",
+  "msclkid",
+  "ttclid",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+]
+
+// Click-ids: a simples presença de qualquer um já classifica a visita como PAGA.
+const CLICK_ID_KEYS: (keyof Attribution)[] = [
+  "gclid",
+  "fbclid",
+  "ctwa_clid",
+  "msclkid",
+  "ttclid",
+]
 
 // utm_medium que classificam a visita como PAGA.
 const PAID_MEDIUMS = new Set([
@@ -80,16 +116,7 @@ function parseUrl(): { data: Attribution; hasParams: boolean } {
   let hasParams = false
   try {
     const params = new URLSearchParams(window.location.search)
-    const keys: (keyof Attribution)[] = [
-      "gclid",
-      "fbclid",
-      "utm_source",
-      "utm_medium",
-      "utm_campaign",
-      "utm_content",
-      "utm_term",
-    ]
-    for (const key of keys) {
+    for (const key of URL_KEYS) {
       const value = params.get(key)
       if (value) {
         data[key] = value
@@ -100,6 +127,23 @@ function parseUrl(): { data: Attribution; hasParams: boolean } {
     // ignora
   }
   return { data, hasParams }
+}
+
+// Anexa o contexto bruto da chegada (URL completa + referrer) ao registro gravado.
+function withContext(data: Attribution): Attribution {
+  let landing_url = ""
+  let referrer = ""
+  try {
+    landing_url = window.location.href
+  } catch {
+    // ignora
+  }
+  try {
+    referrer = document.referrer
+  } catch {
+    // ignora
+  }
+  return { ...data, landing_url, referrer }
 }
 
 function referrerSource(): string {
@@ -123,7 +167,7 @@ export function captureAttribution(): void {
 
     // Last-touch: uma visita marcada (com qualquer parâmetro) sobrescreve o armazenado.
     if (hasParams) {
-      writeStored(data)
+      writeStored(withContext(data))
       return
     }
 
@@ -134,7 +178,7 @@ export function captureAttribution(): void {
     // Não sobrescreve UTM real porque só roda quando não há nada armazenado.
     const src = referrerSource()
     if (src) {
-      writeStored({ ...EMPTY, utm_source: src, utm_medium: "referral" })
+      writeStored(withContext({ ...EMPTY, utm_source: src, utm_medium: "referral" }))
     }
   } catch {
     // nunca quebra a página
@@ -146,18 +190,20 @@ export function getAttribution(): Attribution {
   return stored ? { ...EMPTY, ...stored.data } : { ...EMPTY }
 }
 
-export function getTrafficType(): "paid" | "organic" {
-  const a = getAttribution()
-  if (a.gclid || a.fbclid) return "paid"
+// "paid" se houver QUALQUER click-id, OU se o utm_medium estiver na lista de pagos.
+function classifyTraffic(a: Attribution): "paid" | "organic" {
+  if (CLICK_ID_KEYS.some((key) => a[key])) return "paid"
   if (PAID_MEDIUMS.has(a.utm_medium.toLowerCase())) return "paid"
   return "organic"
+}
+
+export function getTrafficType(): "paid" | "organic" {
+  return classifyTraffic(getAttribution())
 }
 
 // Campos de atribuição prontos para mesclar no payload do webhook.
 // Todos default "" — nunca omitir campos (contrato do CRM).
 export function getAttributionPayload(): Attribution & { traffic_type: "paid" | "organic" } {
   const a = getAttribution()
-  const traffic_type: "paid" | "organic" =
-    a.gclid || a.fbclid || PAID_MEDIUMS.has(a.utm_medium.toLowerCase()) ? "paid" : "organic"
-  return { ...a, traffic_type }
+  return { ...a, traffic_type: classifyTraffic(a) }
 }
