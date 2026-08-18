@@ -6,6 +6,8 @@
 export interface Attribution {
   // Click-ids de plataformas pagas (injetados automaticamente pelo anúncio).
   gclid: string // Google Ads
+  wbraid: string // Google Ads — vem NO LUGAR do gclid em tráfego iOS web-to-web
+  gbraid: string // Google Ads — vem NO LUGAR do gclid em tráfego iOS app/YouTube
   fbclid: string // Meta / Facebook
   ctwa_clid: string // Meta Click-to-WhatsApp
   msclkid: string // Microsoft / Bing Ads
@@ -26,6 +28,8 @@ const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000 // 90 dias
 
 const EMPTY: Attribution = {
   gclid: "",
+  wbraid: "",
+  gbraid: "",
   fbclid: "",
   ctwa_clid: "",
   msclkid: "",
@@ -42,6 +46,8 @@ const EMPTY: Attribution = {
 // Parâmetros lidos da query string da URL (o resto do Attribution é contexto).
 const URL_KEYS: (keyof Attribution)[] = [
   "gclid",
+  "wbraid",
+  "gbraid",
   "fbclid",
   "ctwa_clid",
   "msclkid",
@@ -56,6 +62,8 @@ const URL_KEYS: (keyof Attribution)[] = [
 // Click-ids: a simples presença de qualquer um já classifica a visita como PAGA.
 const CLICK_ID_KEYS: (keyof Attribution)[] = [
   "gclid",
+  "wbraid",
+  "gbraid",
   "fbclid",
   "ctwa_clid",
   "msclkid",
