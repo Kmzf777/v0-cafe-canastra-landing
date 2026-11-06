@@ -371,7 +371,7 @@ export default function GraoCafeteriaPage() {
                   </div>
                   <div className="text-3xl md:text-4xl font-bold text-orange-600 mb-3 md:mb-4">93%</div>
                   <p className="text-sm md:text-base text-gray-700 leading-relaxed">
-                    dos lojistas são nossos parceiros a mais de 2 anos
+                    dos lojistas são nossos parceiros há mais de 2 anos
                   </p>
                 </CardContent>
               </Card>
@@ -892,7 +892,7 @@ export default function GraoCafeteriaPage() {
               </div>
               <div className="flex items-start">
                 <MapPin className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5 text-orange-400" />
-                <p>Fazenda Divineia: Rodovia LMG827, km15 - Pratinha-Medeiros - Minas Gerais</p>
+                <p>Fazenda Divineia: Rodovia LMG-827, km 15, Pratinha/MG (Serra da Canastra)</p>
               </div>
               <div className="flex items-start">
                 <MapPin className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5 text-orange-400" />
