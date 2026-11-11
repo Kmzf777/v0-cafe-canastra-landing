@@ -66,7 +66,7 @@ export const formatarReais = (n: number) =>
 
 /** "Ainda não tenho CNPJ" vira lead frio, com outra origem, fora do repasse ao João. */
 export function origemDoLead(cnpj: SituacaoCnpj): string {
-  return cnpj === "nao" ? "atacado-sem-cnpj" : "atacado"
+  return cnpj === "nao" ? "atacado-game-sem-cnpj" : "atacado-game"
 }
 
 export interface DadosLead {

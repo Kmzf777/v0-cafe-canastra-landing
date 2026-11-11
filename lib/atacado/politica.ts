@@ -1,5 +1,5 @@
-// lib/atacado/politica.ts
-// ÚNICA fonte dos números da política de revenda mostrados na landing /cafeatacado.
+// lib/atacado/politica.ts (usada por /cafeatacadogame)
+// ÚNICA fonte dos números da política de revenda mostrados na landing /cafeatacadogame.
 //
 // ⚠️ PROVISÓRIO: a política de revenda (preço com margem, pedido mínimo, frete,
 // bonificação, pagamento) AINDA NÃO foi decidida pelo Rafael e pelo Arthur.
