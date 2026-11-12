@@ -6,7 +6,7 @@
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, Check, Coffee, Home, Loader2, Store, Volume2, VolumeX } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Coffee, Home, Loader2, Play, Store } from "lucide-react"
 import { getAttributionPayload } from "@/lib/attribution"
 import { CAFETERIA, CONDICOES, LOJA, POLITICA_PROVISORIA, PRODUTOS_REVENDA, VOLUMES } from "@/lib/atacado/politica"
 import type { VolumeId } from "@/lib/atacado/politica"
@@ -111,8 +111,11 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
   const [erro, setErro] = useState("")
   const [enviando, setEnviando] = useState(false)
 
+  // Versão vídeo: começa pausado; o clique toca COM som; aos 5 s aparece "Ver mais";
+  // se a pessoa assistir até o fim, segue sozinha para a 1ª pergunta.
   const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [mudo, setMudo] = useState(true)
+  const [tocando, setTocando] = useState(false)
+  const [mostrarVerMais, setMostrarVerMais] = useState(false)
 
   const revenda = useMemo(() => simularRevenda(qtd, produto.precoPacote, precoVenda), [qtd, produto, precoVenda])
   const cafeteria = useMemo(() => simularCafeteria(xicarasDia, precoXicara), [xicarasDia, precoXicara])
@@ -121,13 +124,33 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
     registrar("game_abertura", { versao })
   }, [versao])
 
-  // Vídeo só toca na abertura.
+  // Saiu da abertura: o vídeo para. Ao voltar, ele espera um novo clique.
   useEffect(() => {
+    if (tela !== "abertura") videoRef.current?.pause()
+  }, [tela])
+
+  const tocarVideo = () => {
     const v = videoRef.current
     if (!v) return
-    if (tela === "abertura") v.play().catch(() => {})
-    else v.pause()
-  }, [tela])
+    v.muted = false
+    v.volume = 1
+    v.play().catch(() => {
+      // navegador recusou som: toca sem som para não travar a página
+      v.muted = true
+      v.play().catch(() => {})
+    })
+    registrar("game_video_play", { versao })
+  }
+
+  const pularVideo = () => {
+    registrar("game_video_ver_mais", { versao, segundos: Math.round(videoRef.current?.currentTime ?? 0) })
+    ir("tipo")
+  }
+
+  const fimDoVideo = () => {
+    registrar("game_video_fim", { versao })
+    ir("tipo")
+  }
 
   const ir = (t: Tela) => {
     setErro("")
@@ -236,12 +259,16 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
           <video
             ref={videoRef}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${aberturaVideo ? "opacity-100" : "pointer-events-none opacity-0"}`}
-            src={VIDEO_URL}
-            autoPlay
-            muted={mudo}
-            loop
+            src={`${VIDEO_URL}#t=0.1`}
             playsInline
-            preload="auto"
+            preload="metadata"
+            onClick={() => videoRef.current?.pause()}
+            onPlay={() => setTocando(true)}
+            onPause={() => setTocando(false)}
+            onTimeUpdate={(e) => {
+              if (!mostrarVerMais && e.currentTarget.currentTime >= 5) setMostrarVerMais(true)
+            }}
+            onEnded={fimDoVideo}
           />
         )}
 
@@ -261,25 +288,34 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
               ))}
             </div>
           )}
-          {aberturaVideo && (
-            <button type="button" onClick={() => setMudo((m) => !m)} aria-label={mudo ? "Ligar som" : "Desligar som"} className="ml-auto flex h-10 w-10 items-center justify-center rounded-full bg-black/40 backdrop-blur">
-              {mudo ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-            </button>
-          )}
         </header>
 
         {/* CORPO: uma tela por vez, sem rolagem */}
         <main key={tela} className="relative z-10 flex min-h-0 flex-1 flex-col px-5 pb-5 animate-in fade-in slide-in-from-right-4 duration-300">
           {tela === "abertura" && versao === "video" && (
-            <div className="mt-auto space-y-4 text-white">
-              <div className="absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-gradient-to-t from-black via-black/70 to-transparent" />
-              <h1 className="text-[28px] font-extrabold leading-[1.1] tracking-tight drop-shadow">
-                Café especial da Serra da Canastra para a sua loja
-              </h1>
-              <p className="text-[15px] leading-snug text-white/85">
-                Da nossa fazenda em Pratinha/MG. Veja em 3 perguntas quanto você ganha revendendo.
-              </p>
-              <Botao onClick={comecar}>Calcular meu lucro</Botao>
+            <div className="pointer-events-none flex flex-1 flex-col">
+              {!tocando && (
+                <button
+                  type="button"
+                  onClick={tocarVideo}
+                  aria-label="Clique para ver o vídeo"
+                  className="pointer-events-auto m-auto flex flex-col items-center gap-4 text-white"
+                >
+                  <span className="flex h-32 w-32 items-center justify-center rounded-full bg-orange-500 shadow-2xl shadow-black/50 ring-8 ring-white/25 transition active:scale-95">
+                    <Play className="ml-2 h-16 w-16 fill-white" />
+                  </span>
+                  <span className="rounded-full bg-black/55 px-5 py-2.5 text-xl font-bold backdrop-blur-sm">Clique para ver o vídeo</span>
+                </button>
+              )}
+              {mostrarVerMais && (
+                <button
+                  type="button"
+                  onClick={pularVideo}
+                  className="pointer-events-auto mt-auto self-center px-6 py-3 text-lg font-semibold text-white underline underline-offset-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
+                >
+                  Ver mais
+                </button>
+              )}
             </div>
           )}
 
