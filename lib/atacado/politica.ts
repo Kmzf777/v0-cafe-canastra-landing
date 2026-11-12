@@ -22,6 +22,10 @@ export interface ProdutoRevenda {
 
 export const POLITICA_PROVISORIA = true // PROVISÓRIO: mude para false quando a política for decidida
 
+// Página no ar só para análise (Tati): com false, o formulário NÃO envia nada ao CRM,
+// o botão fica desativado e aparece o aviso "página inativa". Mude para true para ativar.
+export const PAGINA_ATIVA = false
+
 export const PRODUTOS_REVENDA: ProdutoRevenda[] = [
   {
     id: "classico-250g",

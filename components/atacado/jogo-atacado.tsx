@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, Check, Coffee, Home, Loader2, Play, Store } from "lucide-react"
 import { getAttributionPayload } from "@/lib/attribution"
-import { CAFETERIA, CONDICOES, LOJA, POLITICA_PROVISORIA, PRODUTOS_REVENDA, VOLUMES } from "@/lib/atacado/politica"
+import { CAFETERIA, CONDICOES, LOJA, PAGINA_ATIVA, POLITICA_PROVISORIA, PRODUTOS_REVENDA, VOLUMES } from "@/lib/atacado/politica"
 import type { VolumeId } from "@/lib/atacado/politica"
 import { formatarReais, montarPayloadLead, simularCafeteria, simularRevenda, whatsappValido } from "@/lib/atacado/calculo"
 import type { SituacaoCnpj, TipoUso, VersaoPagina } from "@/lib/atacado/calculo"
@@ -58,14 +58,14 @@ function Opcao({ icone, titulo, detalhe, onClick }: { icone?: React.ReactNode; t
   )
 }
 
-function Botao({ children, onClick, tipo = "button", carregando, escuro }: { children: React.ReactNode; onClick?: () => void; tipo?: "button" | "submit"; carregando?: boolean; escuro?: boolean }) {
+function Botao({ children, onClick, tipo = "button", carregando, escuro, desativado }: { children: React.ReactNode; onClick?: () => void; tipo?: "button" | "submit"; carregando?: boolean; escuro?: boolean; desativado?: boolean }) {
   return (
     <button
       type={tipo}
       onClick={onClick}
-      disabled={carregando}
+      disabled={carregando || desativado}
       className={`flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-lg font-bold shadow-lg transition active:scale-[0.98] disabled:opacity-70 ${
-        escuro ? "bg-stone-900 text-white shadow-stone-900/20" : "bg-orange-500 text-white shadow-orange-500/30 hover:bg-orange-600"
+        desativado ? "cursor-not-allowed bg-stone-300 text-stone-600 shadow-none active:scale-100" : escuro ? "bg-stone-900 text-white shadow-stone-900/20" : "bg-orange-500 text-white shadow-orange-500/30 hover:bg-orange-600"
       }`}
     >
       {carregando && <Loader2 className="h-5 w-5 animate-spin" />}
@@ -204,6 +204,8 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault()
+    // Página inativa (só para análise): nada sai para o CRM.
+    if (!PAGINA_ATIVA) return setErro("Página inativa: o envio está desligado nesta prévia.")
     if (!tipo || tipo === "casa" || !volume || !cnpj) return
     if (nome.trim().length < 2) return setErro("Digite o seu nome.")
     if (!whatsappValido(whatsapp)) return setErro("WhatsApp com DDD, ex.: (34) 99999-9999.")
@@ -248,10 +250,16 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
   return (
     <div className="fixed inset-0 flex justify-center overflow-hidden bg-stone-900 md:bg-[#e9e2d8]">
       <div className={`relative flex h-[100dvh] w-full max-w-[440px] flex-col overflow-hidden md:my-4 md:h-[calc(100dvh-2rem)] md:max-h-[900px] md:rounded-[32px] md:shadow-2xl ${aberturaVideo ? "bg-black" : "bg-[#faf6f0]"}`}>
-        {POLITICA_PROVISORIA && (
+        {!PAGINA_ATIVA ? (
           <div className="relative z-30 flex-shrink-0 bg-yellow-300 px-3 py-1 text-center text-[10px] font-semibold leading-tight text-yellow-950">
-            PRÉVIA · valores provisórios · não publicar
+            PÁGINA INATIVA · prévia para análise · formulário desligado{POLITICA_PROVISORIA ? " · valores provisórios" : ""}
           </div>
+        ) : (
+          POLITICA_PROVISORIA && (
+            <div className="relative z-30 flex-shrink-0 bg-yellow-300 px-3 py-1 text-center text-[10px] font-semibold leading-tight text-yellow-950">
+              PRÉVIA · valores provisórios · não publicar
+            </div>
+          )
         )}
 
         {/* VÍDEO DE FUNDO (versão vídeo) */}
@@ -402,7 +410,7 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
               <Titulo sub="Quer um aviso quando tivermos condição para quem está começando?">Por enquanto, revenda só com CNPJ</Titulo>
               {campos}
               <div className="mt-auto">
-                <Botao tipo="submit" carregando={enviando}>Quero ser avisado</Botao>
+                <Botao tipo="submit" carregando={enviando} desativado={!PAGINA_ATIVA}>{PAGINA_ATIVA ? "Quero ser avisado" : "Envio desativado (prévia)"}</Botao>
               </div>
             </form>
           )}
@@ -492,7 +500,7 @@ export default function JogoAtacado({ versao }: { versao: VersaoPagina }) {
               </Titulo>
               {campos}
               <div className="mt-auto space-y-2">
-                <Botao tipo="submit" carregando={enviando}>{tipo === "servico" ? "Quero provar" : "Quero revender"}</Botao>
+                <Botao tipo="submit" carregando={enviando} desativado={!PAGINA_ATIVA}>{!PAGINA_ATIVA ? "Envio desativado (prévia)" : tipo === "servico" ? "Quero provar" : "Quero revender"}</Botao>
                 <p className="text-center text-[11px] text-stone-500">
                   Usamos seus dados só para falar de revenda. <a href="/politica-de-privacidade" className="underline">Privacidade</a>
                 </p>
