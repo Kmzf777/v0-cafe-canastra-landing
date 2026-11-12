@@ -16,6 +16,8 @@ export interface ProdutoRevenda {
   precoPacote: number
   /** Preço sugerido para o revendedor vender ao consumidor (o nosso varejo como teto). */
   precoSugerido: number
+  /** Como o revendedor conta: pacote (padrão) ou caixa. */
+  unidade?: "pacote" | "caixa"
 }
 
 export const POLITICA_PROVISORIA = true // PROVISÓRIO: mude para false quando a política for decidida
@@ -46,12 +48,13 @@ export const PRODUTOS_REVENDA: ProdutoRevenda[] = [
     precoSugerido: 37.9, // PROVISÓRIO
   },
   {
-    id: "microlote-250g",
-    nome: "Microlote 250 g em grãos",
-    descricao: "Lote especial de pontuação mais alta.",
-    imagem: "/atacado/microlote-250g.jpg",
-    precoPacote: 28.9, // PROVISÓRIO (tabela pública hoje: R$ 32,70)
-    precoSugerido: 44.9, // PROVISÓRIO (= nosso preço no Mercado Livre)
+    id: "capsulas-classico",
+    nome: "Cápsulas Clássico (caixa com 10)",
+    descricao: "Compatíveis com Nespresso. Ticket alto, pouco espaço na gôndola.",
+    imagem: "/atacado/capsulas-classico.jpg",
+    unidade: "caixa",
+    precoPacote: 18.7, // PROVISÓRIO (= tabela pública hoje; custo de produção R$ 15,10/caixa)
+    precoSugerido: 29.9, // PROVISÓRIO: confirmar o preço de varejo das cápsulas
   },
 ]
 

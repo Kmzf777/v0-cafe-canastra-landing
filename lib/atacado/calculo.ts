@@ -64,9 +64,15 @@ export function simularCafeteria(xicarasDia: number, precoXicara: number, diasPo
 export const formatarReais = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
-/** "Ainda não tenho CNPJ" vira lead frio, com outra origem, fora do repasse ao João. */
-export function origemDoLead(cnpj: SituacaoCnpj): string {
-  return cnpj === "nao" ? "atacado-game-sem-cnpj" : "atacado-game"
+export type VersaoPagina = "video" | "fotos"
+
+/**
+ * Origem gravada no CRM. Contém "atacado", então o CRM põe no funil "Valeria - Atacado".
+ * A versão (video/fotos) permite comparar as duas aberturas da página.
+ */
+export function origemDoLead(cnpj: SituacaoCnpj, versao: VersaoPagina): string {
+  const base = `atacado-game-${versao}`
+  return cnpj === "nao" ? `${base}-sem-cnpj` : base
 }
 
 export interface DadosLead {
@@ -76,6 +82,7 @@ export interface DadosLead {
   tipo: Exclude<TipoUso, "casa">
   volume: VolumeId
   cnpj: SituacaoCnpj
+  versao: VersaoPagina
 }
 
 /**
@@ -88,7 +95,7 @@ export function montarPayloadLead<A extends object>(dados: DadosLead, atribuicao
     nome: dados.nome.trim(),
     whatsapp: dados.whatsapp.replace(/\D/g, ""),
     email: "",
-    origem: origemDoLead(dados.cnpj),
+    origem: origemDoLead(dados.cnpj, dados.versao),
     timestamp: agora.toISOString(),
     tipo: dados.tipo,
     volume: dados.volume,
