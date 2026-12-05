@@ -437,12 +437,17 @@ export default function CafeCanastraLanding() {
                 {
                   question: "Qual o pedido mínimo?",
                   answer:
-                    "O pedido mínimo é de 100 unidades. Você pode começar com essa quantidade e ir crescendo gradualmente conosco conforme seu negócio se desenvolve.",
+                    "O lote mínimo é de 100 unidades por item. Em cápsulas e drip, o mínimo é de 200. Você pode começar com essa quantidade e ir crescendo conosco.",
                 },
                 {
                   question: "Qual o prazo médio de entrega?",
                   answer:
-                    "O prazo varia de 7 a 15 dias úteis, dependendo da personalização e quantidade. Para pedidos urgentes, nossa equipe comercial oferece soluções expressas.",
+                    "O prazo é de 15 dias úteis depois da arte aprovada, podendo variar para menos ou para mais. O que mais pesa é a criação e a aprovação do design da sua embalagem.",
+                },
+                {
+                  question: "Como funcionam o frete e o pagamento?",
+                  answer:
+                    "O frete é por transportadora, a partir de R$ 55, calculado pelo João conforme a região e o volume. Pagamento por PIX, cartão em até 2x ou boleto à vista.",
                 },
                 {
                   question: "Como funciona a personalização da embalagem?",

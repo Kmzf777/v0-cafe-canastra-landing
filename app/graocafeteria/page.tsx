@@ -136,19 +136,19 @@ export default function GraoCafeteriaPage() {
     {
       name: "Canastra Clássico",
       description: "Aromático e forte, com notas achocolatadas que marcam o primeiro gole.",
-      price: "A partir de R$ 26,90/un.",
+      price: "A partir de R$ 28,70 (250 g moído)",
       image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-X4Tfqg3Au5fR2T8N9HzYRC67135Xr5.png",
     },
     {
       name: "Canastra Suave",
       description: "Doce e equilibrado com toque cítrico. Perfeito para espresso premium.",
-      price: "A partir de R$ 26,90/un.",
+      price: "A partir de R$ 28,70 (250 g moído)",
       image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-8XFNbekXijRAPKm8ztLV0yzIvvQjMT.png",
     },
     {
       name: "Café Canela",
       description: "Blend especial com canela. Sabor único que conquista paladares exigentes.",
-      price: "A partir de R$ 26,90/un.",
+      price: "A partir de R$ 28,70 (250 g moído)",
       image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-65t8l0EGTYV2kk3jZseY2XhueHXjr7.png",
     },
   ]
@@ -268,7 +268,7 @@ export default function GraoCafeteriaPage() {
             </h1>
 
             <p className="text-lg md:text-xl lg:text-2xl text-orange-300 font-semibold mb-3 md:mb-4 px-4 drop-shadow-md">
-              Direto da Serra da Canastra • Preço Imbatível • Qualidade Excepcional
+              Direto da Serra da Canastra • Café de 84 pontos • Torra sob demanda
             </p>
 
             <p className="text-base md:text-lg lg:text-xl text-gray-200 mb-6 md:mb-8 font-light max-w-2xl mx-auto px-4 drop-shadow-md">
@@ -390,7 +390,7 @@ export default function GraoCafeteriaPage() {
           >
             <div className="text-center">
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6 md:mb-8 max-w-4xl mx-auto leading-relaxed px-2">
-                Cobrimos qualquer oferta de preços!
+                Primeiro pedido a partir de R$ 500, misturando os cafés.
               </h2>
               <Button
                 onClick={scrollToForm}
@@ -400,10 +400,6 @@ export default function GraoCafeteriaPage() {
                 Solicitar Orçamento
                 <ArrowRight className="ml-2 w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <p className="text-white/60 text-xs md:text-sm max-w-3xl mx-auto px-4">
-                Preço comprovado por nota fiscal em produtos da mesma categoria de qualidade: cafés especiais conforme a
-                SCA.
-              </p>
             </div>
           </div>
         </div>
@@ -438,7 +434,7 @@ export default function GraoCafeteriaPage() {
                   <p className="text-gray-600 mb-4 leading-relaxed">
                     Aromático e forte, com notas achocolatadas que marcam o primeiro gole.
                   </p>
-                  <p className="text-2xl font-bold text-orange-600 mb-6">A partir de R$ 26,90/un.</p>
+                  <p className="text-2xl font-bold text-orange-600 mb-6">A partir de R$ 28,70 (250 g moído)</p>
                   <Button
                     className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white py-3 rounded-full group"
                     onClick={scrollToForm}
@@ -464,7 +460,7 @@ export default function GraoCafeteriaPage() {
                   <p className="text-gray-600 mb-4 leading-relaxed">
                     Doce e equilibrado com toque cítrico. Perfeito para espresso premium.
                   </p>
-                  <p className="text-2xl font-bold text-orange-600 mb-6">A partir de R$ 26,90/un.</p>
+                  <p className="text-2xl font-bold text-orange-600 mb-6">A partir de R$ 28,70 (250 g moído)</p>
                   <Button
                     className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white py-3 rounded-full group"
                     onClick={scrollToForm}
@@ -490,7 +486,7 @@ export default function GraoCafeteriaPage() {
                   <p className="text-gray-600 mb-4 leading-relaxed">
                     Blend especial com canela. Sabor único que conquista paladares exigentes.
                   </p>
-                  <p className="text-2xl font-bold text-orange-600 mb-6">A partir de R$ 26,90/un.</p>
+                  <p className="text-2xl font-bold text-orange-600 mb-6">A partir de R$ 28,70 (250 g moído)</p>
                   <Button
                     className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white py-3 rounded-full group"
                     onClick={scrollToForm}
@@ -647,7 +643,7 @@ export default function GraoCafeteriaPage() {
                 {
                   icon: Shield,
                   title: "Qualidade Certificada",
-                  subtitle: "Café acima de 80 pontos SCA",
+                  subtitle: "Café de 84 pontos SCA",
                 },
                 {
                   icon: Coffee,
@@ -656,8 +652,8 @@ export default function GraoCafeteriaPage() {
                 },
                 {
                   icon: TrendingUp,
-                  title: "Mais Lucro",
-                  subtitle: "Melhor preço do Brasil",
+                  title: "Direto da fazenda",
+                  subtitle: "Sem intermediários",
                 },
                 {
                   icon: Truck,

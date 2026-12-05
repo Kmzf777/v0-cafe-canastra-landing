@@ -35,14 +35,14 @@ export default function HelpPopup() {
     variant === "private-label"
       ? "Você está prestes a perder o café dos seus sonhos com a sua marca."
       : variant === "atacado"
-      ? "Você está prestes a perder o melhor preço e agilidade no atacado."
+      ? "Antes de sair: fale com a gente sobre o seu pedido de atacado."
       : "Antes de sair, você pode garantir vantagens exclusivas do Café Canastra."
 
   const subtext =
     variant === "private-label"
       ? "Produzimos seu café com sua marca: blends exclusivos, rotulagem e acompanhamento completo."
       : variant === "atacado"
-      ? "Fechamos pedidos com rapidez: preço competitivo, cotação instantânea e frete ágil."
+      ? "Café especial de 84 pontos, direto da fazenda, com atendimento pelo WhatsApp."
       : `Fale com a ${attendantName} para condições especiais, suporte e resposta imediata.`
 
   const bullets =
@@ -55,15 +55,15 @@ export default function HelpPopup() {
         ]
       : variant === "atacado"
       ? [
-          { icon: Tag, text: "Preço de atacado competitivo para maximizar sua margem." },
+          { icon: Tag, text: "Tabela de atacado única, com o mesmo preço o ano inteiro." },
           { icon: Timer, text: "Cotação imediata e fechamento ágil pelo WhatsApp." },
-          { icon: Truck, text: "Frete rápido e previsível para Sul/Sudeste." },
+          { icon: Truck, text: "Frete a partir de R$ 55, calculado conforme a região e o volume." },
           { icon: BadgeCheck, text: "Atendimento dedicado para seleção de linhas e volumes." },
         ]
       : [
-          { icon: Tag, text: "Preços de atacado com margem real para revenda." },
+          { icon: Tag, text: "Tabela de atacado única, com o mesmo preço o ano inteiro." },
           { icon: Truck, text: "Frete ágil e suporte direto no WhatsApp." },
-          { icon: BadgeCheck, text: "Condições especiais para primeira compra." },
+          { icon: BadgeCheck, text: "Primeiro pedido a partir de R$ 500, misturando os cafés." },
           { icon: Timer, text: "Resposta rápida: menos de 1 minuto para começar." },
         ]
 
@@ -71,7 +71,7 @@ export default function HelpPopup() {
     variant === "private-label"
       ? "Quero minha marca no café"
       : variant === "atacado"
-      ? "Quero o melhor preço agora"
+      ? "Comprar no Atacado"
       : "Conversar no WhatsApp"
 
   // Sequência de animações

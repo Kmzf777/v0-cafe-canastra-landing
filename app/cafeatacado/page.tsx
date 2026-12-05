@@ -136,33 +136,37 @@ export default function CafeAtacadoPage() {
             <h1 className="mt-4 text-3xl font-bold text-gray-800 leading-tight md:hidden">
               Mais Lucros com <span className="text-orange-500">cafés especiais</span> direto da Canastra
             </h1>
+            {/* Mínimo visível antes do vídeo no mobile */}
+            <p className="mt-3 text-sm font-semibold text-gray-700 md:hidden">
+              Primeiro pedido a partir de <span className="text-orange-600">R$ 500</span>, misturando os cafés
+            </p>
             {/* Título original mantido para desktop */}
             <h1 className="mt-4 hidden md:block md:text-4xl font-bold text-gray-800 leading-tight">
               Mais lucro com <span className="text-orange-500">cafés especiais</span> direto da Canastra
             </h1>
 
             {/* Conteúdo, CTA e diferenciais: visível apenas no desktop nesta coluna */}
-            <p className="mt-2 hidden md:block text-gray-600 md:text-lg">Qualidade SCA, logística rápida e preço imbatível para atacado.</p>
+            <p className="mt-2 hidden md:block text-gray-600 md:text-lg">Café especial de 84 pontos, direto da fazenda. Primeiro pedido a partir de R$ 500.</p>
 
             <div className="mt-6 hidden md:block">
               <Button
                 onClick={() => window.dispatchEvent(new Event('open-chat'))}
                 className="bg-[#25D366] hover:bg-[#1EBE5C] text-white font-bold text-xl px-12 py-6 rounded-full shadow-xl"
               >
-                📲 Falar com especialista
+                Comprar no Atacado
               </Button>
             </div>
 
             {/* Micro-diferenciais apenas no desktop nesta coluna */}
             <div className="mt-6 hidden md:flex flex-wrap justify-center md:justify-start gap-3 text-sm">
               <div className="flex items-center gap-2 bg-white rounded-full px-3 py-2 shadow-sm ring-1 ring-black/5">
-                <BadgeCheck className="w-4 h-4 text-orange-500" /> SCA +80
+                <BadgeCheck className="w-4 h-4 text-orange-500" /> 84 pontos SCA
               </div>
               <div className="flex items-center gap-2 bg-white rounded-full px-3 py-2 shadow-sm ring-1 ring-black/5">
                 <Truck className="w-4 h-4 text-orange-500" /> Entrega rápida
               </div>
               <div className="flex items-center gap-2 bg-white rounded-full px-3 py-2 shadow-sm ring-1 ring-black/5">
-                <TrendingUp className="w-4 h-4 text-orange-500" /> Melhor preço
+                <TrendingUp className="w-4 h-4 text-orange-500" /> 1º pedido a partir de R$ 500
               </div>
             </div>
           </div>
@@ -216,26 +220,26 @@ export default function CafeAtacadoPage() {
 
           {/* Conteúdo, CTA e diferenciais posicionados abaixo do vídeo no mobile */}
           <div className="order-3 md:hidden text-center">
-            <p className="mt-4 text-gray-600">Qualidade SCA, logística rápida e preço imbatível para atacado.</p>
+            <p className="mt-4 text-gray-600">Café especial de 84 pontos, direto da fazenda. Primeiro pedido a partir de R$ 500.</p>
 
             <div className="mt-6">
               <Button
                 onClick={() => window.dispatchEvent(new Event('open-chat'))}
                 className="w-full bg-[#25D366] hover:bg-[#1EBE5C] text-white font-bold text-lg py-6 rounded-full shadow-xl"
               >
-                📲 Falar com especialista
+                Comprar no Atacado
               </Button>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
               <div className="flex items-center gap-2 bg-white rounded-full px-3 py-2 shadow-sm ring-1 ring-black/5">
-                <BadgeCheck className="w-4 h-4 text-orange-500" /> SCA +80
+                <BadgeCheck className="w-4 h-4 text-orange-500" /> 84 pontos SCA
               </div>
               <div className="flex items-center gap-2 bg-white rounded-full px-3 py-2 shadow-sm ring-1 ring-black/5">
                 <Truck className="w-4 h-4 text-orange-500" /> Entrega rápida
               </div>
               <div className="flex items-center gap-2 bg-white rounded-full px-3 py-2 shadow-sm ring-1 ring-black/5">
-                <TrendingUp className="w-4 h-4 text-orange-500" /> Melhor preço
+                <TrendingUp className="w-4 h-4 text-orange-500" /> 1º pedido a partir de R$ 500
               </div>
             </div>
           </div>
@@ -304,7 +308,7 @@ export default function CafeAtacadoPage() {
             {[
               { icon: Truck, title: "Logística rápida", text: "Entregamos em todo o país" },
               { icon: Coffee, title: "Torras sob demanda", text: "Café sempre fresco" },
-              { icon: TrendingUp, title: "Melhor preço do Brasil", text: "Cafés especiais SCA" },
+              { icon: TrendingUp, title: "Café de 84 pontos", text: "100% arábica especial" },
               { icon: Award, title: "Direto da Serra da Canastra", text: "Sem intermediários" },
               { icon: BadgeCheck, title: "Rastreabilidade", text: "Qualidade garantida do produtor" },
             ].map(({ icon: Icon, title, text }, i) => (
@@ -383,19 +387,19 @@ export default function CafeAtacadoPage() {
               <AccordionItem value="item-1">
                 <AccordionTrigger>Qual o pedido mínimo?</AccordionTrigger>
                 <AccordionContent>
-                  Trabalhamos com volumes flexíveis para atacado. Fale pelo WhatsApp para alinhar a sua necessidade.
+                  O primeiro pedido é a partir de R$ 500, e você pode misturar os cafés como quiser. Depois, a recompra não tem mínimo.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-2">
                 <AccordionTrigger>Como funciona a entrega?</AccordionTrigger>
                 <AccordionContent>
-                  Enviamos para todo o Brasil com logística rápida e previsível. Cotamos frete no fechamento.
+                  Enviamos para todo o Brasil. O frete é a partir de R$ 55, calculado pelo João conforme a região e o volume do pedido. Em Uberlândia, o frete é R$ 15 e não há pedido mínimo.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
                 <AccordionTrigger>Posso experimentar antes de comprar?</AccordionTrigger>
                 <AccordionContent>
-                  Sim. Disponibilizamos amostras sob demanda para avaliação sensorial e de preparo.
+                  Fale com o nosso consultor: ele explica como provar o café antes do primeiro pedido.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-4">
@@ -407,7 +411,13 @@ export default function CafeAtacadoPage() {
               <AccordionItem value="item-5">
                 <AccordionTrigger>Como funcionam os pagamentos?</AccordionTrigger>
                 <AccordionContent>
-                  Condições facilitadas para atacado. Alinhamos na cotação pelo WhatsApp conforme volume e linhas.
+                  PIX, cartão em até 2x sem juros ou boleto à vista.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-7">
+                <AccordionTrigger>Quem pode comprar no atacado?</AccordionTrigger>
+                <AccordionContent>
+                  Quem vai comercializar o café (revender ou servir), com CNPJ ou MEI. Brinde de empresa pode ser no CPF.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-6">
@@ -432,7 +442,6 @@ export default function CafeAtacadoPage() {
           >
             📲 Chamar no WhatsApp
           </Button>
-          <p className="mt-4 text-white/80 text-sm">Seg-Sex: 8h às 18h | Sáb: 8h às 12h</p>
         </div>
       </section>
 

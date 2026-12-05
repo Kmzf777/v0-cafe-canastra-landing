@@ -14,7 +14,7 @@ const products = [
   {
     name: "Canastra Clássico",
     description:
-      "Café 100% Arábica – Tipo Especial +80 SCA. Torra escura intensidade 8 e moagem médio-fina, ideal para coador. Encorpado com notas caramelizadas e achocolatadas.",
+      "Café 100% Arábica – Tipo Especial, 84 pontos SCA. Torra escura intensidade 8 e moagem médio-fina, ideal para coador. Encorpado com notas caramelizadas e achocolatadas.",
     image: "/cafe-classico.png",
     imageAlt: "Foto do Canastra Clássico",
     gradient: "radial-gradient(circle at 60% 55%, #232526 0%, #414345 100%)",
@@ -27,7 +27,7 @@ const products = [
   {
     name: "Canastra Suave",
     description:
-      "Café 100% Arábica – Tipo Especial +80 SCA. Torra média intensidade 7 e moagem médio-fina, ideal para coador. Encorpado com notas achocolatadas e finalização cítrica.",
+      "Café 100% Arábica – Tipo Especial, 84 pontos SCA. Torra média intensidade 7 e moagem médio-fina, ideal para coador. Encorpado com notas achocolatadas e finalização cítrica.",
     image: "/cafe-suave.png",
     imageAlt: "Foto do Canastra Suave",
     gradient: "radial-gradient(circle at 60% 55%, #e9d5b4 0%, #c6a77d 100%)",
@@ -40,7 +40,7 @@ const products = [
   {
     name: "Canastra Canela",
     description:
-      "Café 100% Arábica – Tipo Especial +80 SCA. Torra escura intensidade 7. Encorpado com notas caramelizadas e adicionado com canela natural.",
+      "Café 100% Arábica – Tipo Especial, 84 pontos SCA. Torra escura intensidade 7. Encorpado com notas caramelizadas e adicionado com canela natural.",
     image: "/cafe-canela.png",
     imageAlt: "Foto do Canastra Canela",
     gradient: "radial-gradient(circle at 60% 55%, #e44c2c 0%, #ffb199 100%)",
