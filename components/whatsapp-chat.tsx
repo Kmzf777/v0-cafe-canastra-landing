@@ -226,6 +226,8 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
     const currentPath = window.location.pathname
     return currentPath.includes('/cafeatacado')
       ? "atacado"
+      : currentPath.includes('/cafegourmet')
+        ? "atacado-cafegourmet"
       : currentPath.includes('/terceirizacaocafe')
         ? "terceirizacao"
         : "Chat WhatsApp"
@@ -260,6 +262,8 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
       const currentPath = window.location.pathname
       const origem = currentPath.includes('/cafeatacado')
         ? "atacado"
+        : currentPath.includes('/cafegourmet')
+          ? "atacado-cafegourmet"
         : currentPath.includes('/terceirizacaocafe')
           ? "terceirizacao"
           : "Chat WhatsApp"
@@ -300,7 +304,7 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
               redirectPath = '/obrigadoterceirizacao'
             } else if (currentPath.includes('/graocafeteria')) {
               redirectPath = '/obrigadoatacado'
-            } else if (currentPath.includes('/cafeatacado')) {
+            } else if (currentPath.includes('/cafeatacado') || currentPath.includes('/cafegourmet')) {
               redirectPath = '/obrigadocafeatacado'
             }
 
