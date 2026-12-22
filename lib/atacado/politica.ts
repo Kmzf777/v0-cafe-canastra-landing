@@ -30,7 +30,7 @@ export const PRODUTOS_REVENDA: ProdutoRevenda[] = [
   {
     id: "classico-250g",
     nome: "Clássico 250 g moído",
-    descricao: "Encorpado, notas de chocolate. O que mais gira.",
+    descricao: "Encorpado, notas de chocolate.",
     imagem: "/atacado/classico-250g.jpg",
     precoPacote: 24.9, // PROVISÓRIO (tabela pública hoje: R$ 28,70)
     precoSugerido: 37.9, // PROVISÓRIO (= nosso preço no Mercado Livre)
@@ -38,7 +38,7 @@ export const PRODUTOS_REVENDA: ProdutoRevenda[] = [
   {
     id: "suave-250g",
     nome: "Suave 250 g moído",
-    descricao: "Equilibrado e adocicado, para o dia a dia.",
+    descricao: "Equilibrado e adocicado, para o dia a dia. O que mais gira.",
     imagem: "/atacado/suave-250g.jpg",
     precoPacote: 24.9, // PROVISÓRIO
     precoSugerido: 37.9, // PROVISÓRIO

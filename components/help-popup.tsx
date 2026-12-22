@@ -123,6 +123,15 @@ export default function HelpPopup() {
     }
   }, [])
 
+  // Avisa o CookieConsent, que se esconde enquanto o chat está aberto
+  useEffect(() => {
+    if (!chatOpen) return
+    window.dispatchEvent(new CustomEvent("chat-visibility", { detail: true }))
+    return () => {
+      window.dispatchEvent(new CustomEvent("chat-visibility", { detail: false }))
+    }
+  }, [chatOpen])
+
   // Exit-intent: abre pop-up quando o usuário tenta sair da página (desktop)
   useEffect(() => {
     const KEY = `exit_intent_shown:${variant}`

@@ -311,8 +311,8 @@ export default function CafeAtacadoPage() {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto">
             {[
-              { src: "/atacado/classico-250g.jpg", nome: "Clássico 250 g", texto: "Encorpado, notas de chocolate. O que mais gira." },
-              { src: "/atacado/suave-250g.jpg", nome: "Suave 250 g", texto: "Equilibrado e adocicado, para o dia a dia." },
+              { src: "/atacado/classico-250g.jpg", nome: "Clássico 250 g", texto: "Encorpado, notas de chocolate." },
+              { src: "/atacado/suave-250g.jpg", nome: "Suave 250 g", texto: "Equilibrado e adocicado, para o dia a dia. O que mais gira." },
               { src: "/atacado/canela-250g.jpg", nome: "Canela 250 g", texto: "Café com canela, o que mais chama atenção." },
               { src: "/atacado/capsulas-classico.jpg", nome: "Cápsulas (caixa com 10)", texto: "Compatíveis com Nespresso. Pouco espaço, ticket alto." },
             ].map((p) => (

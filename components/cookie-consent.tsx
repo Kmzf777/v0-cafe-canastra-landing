@@ -9,6 +9,7 @@ const STORAGE_KEY = "cookie-consent"
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
 
   useEffect(() => {
     try {
@@ -20,6 +21,13 @@ export default function CookieConsent() {
     }
   }, [])
 
+  // Com o chat aberto o aviso cobria o campo de digitar no celular: some e volta quando o chat fecha
+  useEffect(() => {
+    const onChatVisibility = (e: Event) => setChatOpen(Boolean((e as CustomEvent<boolean>).detail))
+    window.addEventListener("chat-visibility", onChatVisibility)
+    return () => window.removeEventListener("chat-visibility", onChatVisibility)
+  }, [])
+
   const decide = (value: "accepted" | "rejected") => {
     try {
       localStorage.setItem(STORAGE_KEY, value)
@@ -29,7 +37,7 @@ export default function CookieConsent() {
     setVisible(false)
   }
 
-  if (!visible) return null
+  if (!visible || chatOpen) return null
 
   return (
     <div
