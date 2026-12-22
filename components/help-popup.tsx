@@ -123,13 +123,11 @@ export default function HelpPopup() {
     }
   }, [])
 
-  // Avisa o CookieConsent, que se esconde enquanto o chat está aberto
+  // Esconde o banner do CookieYes enquanto o chat está aberto (regra em globals.css)
   useEffect(() => {
     if (!chatOpen) return
-    window.dispatchEvent(new CustomEvent("chat-visibility", { detail: true }))
-    return () => {
-      window.dispatchEvent(new CustomEvent("chat-visibility", { detail: false }))
-    }
+    document.documentElement.classList.add("chat-aberto")
+    return () => document.documentElement.classList.remove("chat-aberto")
   }, [chatOpen])
 
   // Exit-intent: abre pop-up quando o usuário tenta sair da página (desktop)

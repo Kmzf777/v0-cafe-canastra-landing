@@ -93,16 +93,45 @@ body {
   }
 }
 
-/* Ocultar botão flutuante do CookieYes (fallback) */
-#cookieyes__trigger,
-.cookieyes-trigger,
-.cky-btn,
-.cky-btn-iframe,
-[class*="cookieyes"],
-[id*="cookieyes"],
-[class^="cky-"],
-[id^="cky-"] {
+/* CookieYes (vem pelo GTM). NUNCA esconder o banner: sem o "Aceitar", o Google recebe tudo como recusado.
+   Só o botão flutuante de rever consentimento fica oculto. */
+.cky-btn-revisit-wrapper {
   display: none !important;
+}
+
+/* Com o chat aberto o banner cobria o campo de digitar no celular: some e volta quando o chat fecha */
+html.chat-aberto .cky-consent-container {
+  display: none !important;
+}
+
+/* No celular, banner mais baixo para não cobrir o botão principal (as três opções continuam visíveis) */
+@media (max-width: 767px) {
+  .cky-consent-container .cky-consent-bar {
+    padding: 14px 0 !important;
+  }
+  .cky-consent-container .cky-notice .cky-title {
+    font-size: 16px !important;
+    margin-bottom: 6px !important;
+  }
+  .cky-consent-container .cky-notice-des,
+  .cky-consent-container .cky-notice-des * {
+    font-size: 13px !important;
+    line-height: 19px !important;
+  }
+  .cky-consent-container .cky-notice-btn-wrapper {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+  }
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn {
+    flex: 1 1 40% !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept {
+    flex-basis: 100% !important;
+  }
 }
 
 /* Correção de overflow horizontal em todas as larguras */

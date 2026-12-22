@@ -137,13 +137,13 @@ export default function ProductCarousel({ scrollToSection }: { scrollToSection?:
                   pointerEvents: "none",
                 }}
               >
-                <h1
+                <h3
                   className="font-extrabold tracking-tight"
                   style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", margin: 0 }}
                 >
                   <span className="hidden md:inline">Canastra<br />{product.name.replace(/^Canastra\s?/, "")}</span>
                   <span className="inline md:hidden">{product.name}</span>
-                </h1>
+                </h3>
               </div>
 
               <div

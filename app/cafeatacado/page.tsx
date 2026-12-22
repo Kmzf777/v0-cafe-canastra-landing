@@ -132,32 +132,29 @@ export default function CafeAtacadoPage() {
               width={180}
               height={56}
               priority
-              className="mx-auto md:mx-0 select-none"
+              className="mx-auto md:mx-0 w-[124px] md:w-[180px] select-none"
             />
             {/* Para quem é: empório primeiro, sem deixar a cafeteria de fora */}
-            <p className="mt-4 inline-block rounded-full bg-orange-50 px-3 py-1 text-xs md:text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
+            <p className="mt-3 md:mt-4 inline-block rounded-full bg-orange-50 px-3 py-1 text-xs md:text-sm font-semibold text-orange-700 ring-1 ring-orange-200">
               Para empórios, mercearias e cafeterias
             </p>
-            {/* Título para mobile com texto solicitado */}
-            <h1 className="mt-3 text-3xl font-bold text-gray-800 leading-tight md:hidden">
+            {/* Um h1 só, para celular e desktop */}
+            <h1 className="mt-2 md:mt-3 text-[26px] md:text-4xl font-bold text-gray-800 leading-tight">
               Mais lucro com <span className="text-orange-500">cafés especiais</span> direto da Canastra
             </h1>
             {/* Mínimo visível antes do vídeo no mobile */}
-            <p className="mt-3 text-sm font-semibold text-gray-700 md:hidden">
+            <p className="mt-2 text-sm font-semibold text-gray-700 text-balance md:hidden">
               Primeiro pedido a partir de <span className="text-orange-600">R$ 500</span>, misturando os cafés
             </p>
-            {/* Título original mantido para desktop */}
-            <h1 className="mt-3 hidden md:block md:text-4xl font-bold text-gray-800 leading-tight">
-              Mais lucro com <span className="text-orange-500">cafés especiais</span> direto da Canastra
-            </h1>
 
-            {/* Conteúdo, CTA e diferenciais: visível apenas no desktop nesta coluna */}
+            {/* Subtítulo do desktop */}
             <p className="mt-2 hidden md:block text-gray-600 md:text-lg">Café especial de 84 pontos, direto da fazenda, pronto para a prateleira e para o balcão. Primeiro pedido a partir de R$ 500.</p>
 
-            <div className="mt-6 hidden md:block">
+            {/* Botão principal: no celular fica antes do vídeo, na primeira tela */}
+            <div className="mt-3 md:mt-6">
               <Button
                 onClick={() => window.dispatchEvent(new Event('open-chat'))}
-                className="bg-[#25D366] hover:bg-[#1EBE5C] text-white font-bold text-xl px-12 py-6 rounded-full shadow-xl"
+                className="w-full md:w-auto bg-[#25D366] hover:bg-[#1EBE5C] text-white font-bold text-lg md:text-xl md:px-12 py-6 rounded-full shadow-xl"
               >
                 Comprar no Atacado
               </Button>
@@ -224,18 +221,9 @@ export default function CafeAtacadoPage() {
             </div>
           </div>
 
-          {/* Conteúdo, CTA e diferenciais posicionados abaixo do vídeo no mobile */}
+          {/* Conteúdo e diferenciais abaixo do vídeo no mobile */}
           <div className="order-3 md:hidden text-center">
             <p className="mt-4 text-gray-600">Café especial de 84 pontos, direto da fazenda, pronto para a prateleira e para o balcão. Primeiro pedido a partir de R$ 500.</p>
-
-            <div className="mt-6">
-              <Button
-                onClick={() => window.dispatchEvent(new Event('open-chat'))}
-                className="w-full bg-[#25D366] hover:bg-[#1EBE5C] text-white font-bold text-lg py-6 rounded-full shadow-xl"
-              >
-                Comprar no Atacado
-              </Button>
-            </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
               <div className="flex items-center gap-2 bg-white rounded-full px-3 py-2 shadow-sm ring-1 ring-black/5">

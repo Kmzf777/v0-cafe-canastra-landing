@@ -5,6 +5,7 @@ import Image from "next/image"
 import { X, Send } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { getAttributionPayload } from "@/lib/attribution"
+import { avisarLeadEnviado } from "@/lib/lead-datalayer"
 
 interface Message {
   id: string
@@ -36,6 +37,7 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
   const router = useRouter()
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const messageIdCounter = useRef(0)
+  const leadAvisado = useRef(false)
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -277,7 +279,7 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
         ...getAttributionPayload(),
       }
 
-      await fetch("https://crm.canastrainteligencia.com/webhook/landing-page", {
+      const res = await fetch("https://crm.canastrainteligencia.com/webhook/landing-page", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -285,7 +287,18 @@ export default function WhatsAppChat({ isOpen, onClose, attendantName = "Valéri
         body: JSON.stringify(formData),
       }).catch(err => {
         console.warn("Webhook CRM falhou:", err)
+        return null
       })
+
+      // Só com a confirmação do CRM, uma vez por lead e antes do redirecionamento
+      const resposta = res?.ok ? await res.json().catch(() => null) : null
+      if (!leadAvisado.current) {
+        leadAvisado.current = avisarLeadEnviado(resposta, {
+          pathname: currentPath,
+          email: data.email,
+          telefone: data.phone,
+        })
+      }
 
     } catch (error) {
       console.error("Erro ao enviar dados (não bloqueia o fluxo):", error)
